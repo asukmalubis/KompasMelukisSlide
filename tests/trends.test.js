@@ -44,3 +44,16 @@ test("withStatus mengganti status tanpa mengubah objek asal", () => {
   assert.strictEqual(m.t1.status, "usulan");
   assert.strictEqual(T.withStatus(m.t1, "x").status, "usulan");
 });
+
+test("fromForm: judul wajib, tren baru berstatus Usulan dari tim", () => {
+  assert.strictEqual(T.fromForm({ judul: "   " }, "n1"), null);
+  const t = T.fromForm({ judul: " Tender e-katalog ", arah: "bad", dampak: "4", sinyal: "s", implikasi: "i" }, "n1");
+  assert.deepStrictEqual(t, { id: "n1", judul: "Tender e-katalog", arah: "bad", dampak: 4, sinyal: "s", implikasi: "i", status: "usulan", oleh: "tim" });
+  assert.strictEqual(T.fromForm({ judul: "x".repeat(200) }, "n2").judul.length, 90);
+});
+
+test("tren tambahan ikut dihitung dan diurutkan", () => {
+  const m = T.merge({ n1: T.fromForm({ judul: "Baru", arah: "good", dampak: 5 }, "n1") });
+  assert.strictEqual(T.counts(m).usulan, 8);
+  assert.strictEqual(T.sorted(m)[2].judul, "Baru");
+});

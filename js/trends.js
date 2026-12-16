@@ -83,7 +83,23 @@
     return normalize(Object.assign({}, t, { status: STATUS[status] ? status : "usulan" }));
   }
 
-  var api = { counts: counts, withStatus: withStatus, SEED_TRENDS: SEED_TRENDS, ARAH: ARAH, STATUS: STATUS, normalize: normalize, merge: merge, sorted: sorted, clampDampak: clampDampak };
+  /* Bentuk tren baru dari isian form tim. Mengembalikan null bila judul kosong. */
+  function fromForm(f, id) {
+    var judul = String(f.judul || "").trim().slice(0, 90);
+    if (!judul) return null;
+    return normalize({
+      id: id, judul: judul, arah: f.arah, dampak: f.dampak,
+      sinyal: String(f.sinyal || "").trim().slice(0, 240),
+      implikasi: String(f.implikasi || "").trim().slice(0, 240),
+      status: "usulan", oleh: "tim"
+    });
+  }
+
+  function newId() {
+    return "n" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  }
+
+  var api = { fromForm: fromForm, newId: newId, counts: counts, withStatus: withStatus, SEED_TRENDS: SEED_TRENDS, ARAH: ARAH, STATUS: STATUS, normalize: normalize, merge: merge, sorted: sorted, clampDampak: clampDampak };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else { root.KMS = root.KMS || {}; root.KMS.trends = api; }
 })(typeof window !== "undefined" ? window : globalThis);

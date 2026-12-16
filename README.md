@@ -26,6 +26,7 @@ node --test tests/*.test.js
 - `js/trends.js`: data awal tujuh tren dan logika urut/normalisasi
 - `js/trend-panel.js`: panel Review Trend (kartu tren)
 - `js/trend-decisions.js`: Setujui/Tolak/Tunda, ringkasan jumlah, filter status
+- `js/trend-add.js`: form Tambah tren sendiri dan penanda asal tren
 
 ## Catatan penyimpanan
 

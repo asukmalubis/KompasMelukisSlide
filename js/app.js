@@ -33,7 +33,13 @@
       ? "Data tersimpan di peramban ini. Tim lain belum melihat perubahan Anda."
       : "Penyimpanan peramban tidak tersedia. Perubahan hanya berlaku sampai halaman ditutup.");
   }
-  KMS.note = function (m) { msg = m; sync(); };
+  /* Pesan di baris status; ms opsional untuk menghapusnya otomatis. */
+  var noteTimer = null;
+  KMS.note = function (m, ms) {
+    msg = m; sync();
+    clearTimeout(noteTimer);
+    if (ms) noteTimer = setTimeout(function () { msg = ""; sync(); }, ms);
+  };
 
   /* ===== Render: tiap fitur mendaftarkan panelnya sendiri ===== */
   KMS.panels = KMS.panels || [];
