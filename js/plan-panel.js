@@ -7,7 +7,7 @@
   var state = { plans: KMS.store.read("plans", {}) || {}, draft: null };
   KMS.planState = state;
   /* Fitur lain menambah isi lewat hook: di atas daftar plan dan di dalam tiap kartu plan. */
-  KMS.planHooks = KMS.planHooks || { beforeSaved: [], savedCard: [] };
+  KMS.planHooks = KMS.planHooks || { beforeSaved: [], savedCard: [], actions: [] };
 
   function persist() {
     if (!KMS.store.write("plans", state.plans)) KMS.note("Gagal menyimpan. Penyimpanan peramban mungkin penuh atau diblokir.");
@@ -135,7 +135,7 @@
           x.konteks ? h("p", { class: "risk", text: "Konteks tim: " + x.konteks }) : null
         ])
       ]));
-      kids.push(h("div", { class: "row", "data-actions": x.id }, [copyBtn(x)]));
+      kids.push(h("div", { class: "row" }, [copyBtn(x)].concat(KMS.planHooks.actions.map(function (fn) { return fn(x); }))));
       g.appendChild(h("article", { class: "card", "data-plan": x.id }, kids));
     });
     p.appendChild(g);

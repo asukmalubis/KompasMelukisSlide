@@ -31,6 +31,7 @@ node --test tests/*.test.js
 - `js/service-panel.js`: tab Your Service (penilaian layanan terhadap AI)
 - `js/plans.js`: aturan penyusunan Action Plan dan teks salinan
 - `js/plan-panel.js`: tab Action Plan (susun, simpan, daftar plan tim)
+- `js/plan-results.js`: catat hasil plan, tabel perbandingan, hapus plan
 
 ## Catatan penyimpanan
 

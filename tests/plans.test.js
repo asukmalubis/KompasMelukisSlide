@@ -51,3 +51,18 @@ test("teks salinan memuat langkah, risiko, dan konteks", () => {
   assert.match(txt, /6\. \[Minggu 4\]/);
   assert.match(txt, /Konteks tim: Ada tender bulan depan\./);
 });
+
+test("hasil: angka tak sah jadi 0, konversi lead ke project", () => {
+  assert.deepStrictEqual(P.results({}), { lead: 0, proposal: 0, project: 0, klien: 0 });
+  assert.deepStrictEqual(P.results({ hasil: { lead: "7", proposal: -2, project: 2.9, klien: "x" } }), { lead: 7, proposal: 0, project: 2, klien: 0 });
+  assert.strictEqual(P.conversion({ hasil: { lead: 0, project: 3 } }), null);
+  assert.strictEqual(P.conversion({ hasil: { lead: 8, project: 3 } }), 38);
+});
+
+test("withResult mengganti satu angka tanpa mengubah plan asal", () => {
+  const pl = { id: "p1", judul: "X", hasil: { lead: 2, proposal: 1, project: 0, klien: 0 } };
+  const n = P.withResult(pl, "project", "1");
+  assert.deepStrictEqual(n.hasil, { lead: 2, proposal: 1, project: 1, klien: 0 });
+  assert.strictEqual(pl.hasil.project, 0);
+  assert.strictEqual(n.judul, "X");
+});

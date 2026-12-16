@@ -108,3 +108,18 @@ details.add>summary{cursor:pointer;font-weight:600;color:var(--accent);padding:6
 .stack{display:grid;gap:14px}
 .card details>summary{cursor:pointer;font-weight:600;color:var(--accent)}
 @media (max-width:520px){.steps li{grid-template-columns:1fr;gap:4px}}
+
+/* ===== Hasil plan ===== */
+.btn.danger{border-color:var(--bad);color:var(--bad);background:transparent}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.fld{display:flex;flex-direction:column;gap:6px;font:600 13px var(--f-body);color:var(--muted)}
+.fld input{font:400 15px var(--f-body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:9px;width:100%;font-variant-numeric:tabular-nums}
+.tblwrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:4px}
+table{border-collapse:collapse;width:100%;min-width:600px;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line)}
+thead th{font:600 12px var(--f-body);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+tbody th{font-weight:600}
+tbody th small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+td.num,th.num{text-align:right}
+tr:last-child>*{border-bottom:0}
+.bar{display:inline-block;height:8px;background:var(--accent);border-radius:2px;vertical-align:middle;margin-right:6px}

@@ -85,7 +85,32 @@
     return list(map).sort(function (a, b) { return String(b.dibuat || "").localeCompare(String(a.dibuat || "")); });
   }
 
-  var api = { SEGMEN: SEGMEN, HORIZON: HORIZON, ARAH: ARAH, basisTrends: basisTrends, weeks: weeks, buildPlan: buildPlan, planText: planText, newId: newId, sortedPlans: sortedPlans };
+  /* ===== Hasil plan ===== */
+  var HASIL = [["lead", "Lead"], ["proposal", "Proposal terkirim"], ["project", "Project terjual"], ["klien", "Klien baru"]];
+
+  /* Bilangan bulat tidak negatif; selain itu 0. */
+  function count(v) { var n = Math.floor(Number(v)); return isFinite(n) && n > 0 ? n : 0; }
+
+  function results(pl) {
+    var r = (pl && pl.hasil) || {}, o = {};
+    HASIL.forEach(function (k) { o[k[0]] = count(r[k[0]]); });
+    return o;
+  }
+
+  /* Persentase lead yang jadi project, dibulatkan; null bila belum ada lead. */
+  function conversion(pl) {
+    var r = results(pl);
+    return r.lead ? Math.round(r.project / r.lead * 100) : null;
+  }
+
+  /* Salinan plan dengan satu angka hasil diganti. */
+  function withResult(pl, key, value) {
+    var hasil = results(pl);
+    hasil[key] = count(value);
+    return Object.assign({}, pl, { hasil: hasil });
+  }
+
+  var api = { HASIL: HASIL, count: count, results: results, conversion: conversion, withResult: withResult, SEGMEN: SEGMEN, HORIZON: HORIZON, ARAH: ARAH, basisTrends: basisTrends, weeks: weeks, buildPlan: buildPlan, planText: planText, newId: newId, sortedPlans: sortedPlans };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else { root.KMS = root.KMS || {}; root.KMS.plans = api; }
 })(typeof window !== "undefined" ? window : globalThis);
