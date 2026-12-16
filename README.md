@@ -1,1 +1,29 @@
-# KompasMelukisSlide
+# Kompas Melukis Slide
+
+Papan kerja tim Melukis Slide: baca tren AI, putuskan tren mana yang paling menentukan jualan, lalu ambil langkah berikutnya. Spesifikasinya ada di [`docs/Kompas_Melukis_Slide.md`](docs/Kompas_Melukis_Slide.md).
+
+## Menjalankan
+
+Tidak perlu build. Buka `index.html` langsung di peramban, atau sajikan foldernya:
+
+```bash
+python3 -m http.server 8000
+```
+
+## Pengujian
+
+```bash
+node --test tests/*.test.js
+```
+
+## Struktur
+
+- `index.html`: kerangka halaman
+- `css/style.css`: gaya, termasuk tema terang dan gelap
+- `js/store.js`: penyimpanan (localStorage, jatuh ke memori bila tidak tersedia)
+- `js/dom.js`: pembantu DOM
+- `js/app.js`: tema, status penyimpanan, dan render panel
+
+## Catatan penyimpanan
+
+Data disimpan di peramban masing-masing (localStorage). Data **belum** dibagi antaranggota tim; untuk itu perlu backend bersama.

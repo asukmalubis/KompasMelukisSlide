@@ -1,0 +1,55 @@
+/* Kerangka aplikasi: tema, status penyimpanan, dan titik masuk render. */
+(function (root) {
+  "use strict";
+  var KMS = root.KMS;
+  var store = KMS.storeLib.createStore();
+  KMS.store = store;
+
+  /* ===== Tema terang/gelap: ikut sistem, bisa dipaksa lewat tombol. ===== */
+  var THEMES = ["auto", "light", "dark"];
+  var THEME_LABEL = { auto: "Tema: ikut sistem", light: "Tema: terang", dark: "Tema: gelap" };
+  function applyTheme(t) {
+    if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    else document.documentElement.removeAttribute("data-theme");
+    var btn = document.getElementById("theme");
+    if (btn) btn.textContent = THEME_LABEL[t] || THEME_LABEL.auto;
+  }
+  function initTheme() {
+    var cur = store.read("theme", "auto");
+    if (THEMES.indexOf(cur) < 0) cur = "auto";
+    applyTheme(cur);
+    document.getElementById("theme").addEventListener("click", function () {
+      cur = THEMES[(THEMES.indexOf(cur) + 1) % THEMES.length];
+      store.write("theme", cur);
+      applyTheme(cur);
+    });
+  }
+
+  /* ===== Baris status penyimpanan ===== */
+  var msg = "";
+  function sync() {
+    var e = document.getElementById("sync");
+    e.textContent = msg || (store.persistent
+      ? "Data tersimpan di peramban ini. Tim lain belum melihat perubahan Anda."
+      : "Penyimpanan peramban tidak tersedia. Perubahan hanya berlaku sampai halaman ditutup.");
+  }
+  KMS.note = function (m) { msg = m; sync(); };
+
+  /* ===== Render: tiap fitur mendaftarkan panelnya sendiri ===== */
+  KMS.panels = KMS.panels || [];
+  KMS.render = function () {
+    var main = document.getElementById("main");
+    main.textContent = "";
+    if (!KMS.panels.length) {
+      main.appendChild(KMS.h("div", { class: "empty", text: "Belum ada panel." }));
+      return;
+    }
+    KMS.panels.forEach(function (draw) { draw(main); });
+  };
+
+  document.addEventListener("DOMContentLoaded", function () {
+    initTheme();
+    sync();
+    KMS.render();
+  });
+})(window);
