@@ -41,8 +41,7 @@
   }
 
   function draw(main) {
-    var p = h("section", { "aria-labelledby": "trend-title" });
-    p.appendChild(h("h2", { id: "trend-title", class: "sr-only", text: "Review Trend" }));
+    var p = h("section");
     function slot(name) { KMS.trendHooks[name].forEach(function (fn) { var n = fn(); if (n) p.appendChild(n); }); }
     slot("top");
     p.appendChild(h("p", { class: "note", text: "Tren berstatus Usulan adalah hipotesis, belum diverifikasi dengan data pasar. Cek dulu sebelum menyetujui atau memakainya di proposal." }));
@@ -59,6 +58,5 @@
     main.appendChild(p);
   }
 
-  KMS.panels = KMS.panels || [];
-  KMS.panels.push(draw);
+  KMS.addTab("trend", "Review Trend", draw);
 })(window);

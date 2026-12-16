@@ -22,7 +22,7 @@ node --test tests/*.test.js
 - `css/style.css`: gaya, termasuk tema terang dan gelap
 - `js/store.js`: penyimpanan (localStorage, jatuh ke memori bila tidak tersedia)
 - `js/dom.js`: pembantu DOM
-- `js/app.js`: tema, status penyimpanan, dan render panel
+- `js/app.js`: tema, status penyimpanan, navigasi tab (`KMS.addTab`), dan render tab aktif
 - `js/trends.js`: data awal tujuh tren dan logika urut/normalisasi
 - `js/trend-panel.js`: panel Review Trend (kartu tren)
 - `js/trend-decisions.js`: Setujui/Tolak/Tunda, ringkasan jumlah, filter status
