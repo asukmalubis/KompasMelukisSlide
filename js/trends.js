@@ -71,7 +71,19 @@
       .map(function (x) { return x.t; });
   }
 
-  var api = { SEED_TRENDS: SEED_TRENDS, ARAH: ARAH, STATUS: STATUS, normalize: normalize, merge: merge, sorted: sorted, clampDampak: clampDampak };
+  /* Hitung tren per status. */
+  function counts(map) {
+    var c = { usulan: 0, disetujui: 0, ditolak: 0 };
+    Object.keys(map).forEach(function (k) { c[map[k].status]++; });
+    return c;
+  }
+
+  /* Ganti status satu tren tanpa mengubah objek asal. */
+  function withStatus(t, status) {
+    return normalize(Object.assign({}, t, { status: STATUS[status] ? status : "usulan" }));
+  }
+
+  var api = { counts: counts, withStatus: withStatus, SEED_TRENDS: SEED_TRENDS, ARAH: ARAH, STATUS: STATUS, normalize: normalize, merge: merge, sorted: sorted, clampDampak: clampDampak };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else { root.KMS = root.KMS || {}; root.KMS.trends = api; }
 })(typeof window !== "undefined" ? window : globalThis);

@@ -25,6 +25,7 @@ node --test tests/*.test.js
 - `js/app.js`: tema, status penyimpanan, dan render panel
 - `js/trends.js`: data awal tujuh tren dan logika urut/normalisasi
 - `js/trend-panel.js`: panel Review Trend (kartu tren)
+- `js/trend-decisions.js`: Setujui/Tolak/Tunda, ringkasan jumlah, filter status
 
 ## Catatan penyimpanan
 

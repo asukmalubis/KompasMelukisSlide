@@ -32,3 +32,15 @@ test("nilai rusak dinormalkan", () => {
   assert.deepStrictEqual([t.id, t.judul, t.arah, t.dampak, t.status], ["1", "X", "mid", 5, "usulan"]);
   assert.strictEqual(T.clampDampak("abc"), 3);
 });
+
+test("hitungan awal sesuai brief: 0 disetujui, 7 menunggu, 0 ditolak", () => {
+  assert.deepStrictEqual(T.counts(T.merge({})), { usulan: 7, disetujui: 0, ditolak: 0 });
+});
+
+test("withStatus mengganti status tanpa mengubah objek asal", () => {
+  const m = T.merge({});
+  const t2 = T.withStatus(m.t1, "disetujui");
+  assert.strictEqual(t2.status, "disetujui");
+  assert.strictEqual(m.t1.status, "usulan");
+  assert.strictEqual(T.withStatus(m.t1, "x").status, "usulan");
+});

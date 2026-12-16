@@ -37,9 +37,16 @@
 
   /* ===== Render: tiap fitur mendaftarkan panelnya sendiri ===== */
   KMS.panels = KMS.panels || [];
+  /* Gambar ulang seluruh panel. Elemen ber-data-focus yang sedang fokus dipulihkan sesudahnya,
+   * agar pengguna papan ketik tidak kehilangan posisi. */
   KMS.render = function () {
     var main = document.getElementById("main");
+    var a = document.activeElement, key = a && main.contains(a) ? a.getAttribute("data-focus") : null;
     main.textContent = "";
+    if (key) setTimeout(function () {
+      var els = main.querySelectorAll("[data-focus]");
+      for (var i = 0; i < els.length; i++) if (els[i].getAttribute("data-focus") === key) { els[i].focus(); break; }
+    }, 0);
     if (!KMS.panels.length) {
       main.appendChild(KMS.h("div", { class: "empty", text: "Belum ada panel." }));
       return;

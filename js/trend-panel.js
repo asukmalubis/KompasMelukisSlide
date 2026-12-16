@@ -6,7 +6,7 @@
   /* Status bersama panel ini; fitur lain menambah kontrol lewat KMS.trendHooks. */
   var state = { trends: T.merge(KMS.store.read("trends", {})) };
   KMS.trendState = state;
-  KMS.trendHooks = KMS.trendHooks || { beforeList: [], cardActions: [], filter: null };
+  KMS.trendHooks = KMS.trendHooks || { top: [], afterNote: [], beforeList: [], cardActions: [], filter: null };
 
   /* Simpan satu tren lalu gambar ulang. */
   KMS.saveTrend = function (t) {
@@ -43,9 +43,12 @@
   function draw(main) {
     var p = h("section", { "aria-labelledby": "trend-title" });
     p.appendChild(h("h2", { id: "trend-title", class: "sr-only", text: "Review Trend" }));
-    KMS.trendHooks.beforeList.forEach(function (fn) { var n = fn(); if (n) p.appendChild(n); });
+    function slot(name) { KMS.trendHooks[name].forEach(function (fn) { var n = fn(); if (n) p.appendChild(n); }); }
+    slot("top");
     p.appendChild(h("p", { class: "note", text: "Tren berstatus Usulan adalah hipotesis, belum diverifikasi dengan data pasar. Cek dulu sebelum menyetujui atau memakainya di proposal." }));
+    slot("afterNote");
     p.appendChild(h("p", { class: "src", text: "Usulan berasal dari pengetahuan umum Claude, bukan pencarian web terbaru." }));
+    slot("beforeList");
 
     var list = T.sorted(state.trends);
     if (KMS.trendHooks.filter) list = list.filter(KMS.trendHooks.filter);

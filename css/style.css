@@ -54,3 +54,14 @@ header .tag{display:inline-block;font:600 12px/1 var(--f-body);letter-spacing:.0
 .meter.good i.on{background:var(--good)}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 section>.src{margin:-8px 0 16px}
+
+/* ===== Keputusan tren ===== */
+.summary{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;min-width:130px}
+.stat b{display:block;font:700 26px/1.1 var(--f-display);font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--muted)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;max-width:100%;align-self:flex-start}
+.seg button{appearance:none;border:0;background:var(--card);color:var(--muted);font:500 13px var(--f-body);padding:7px 10px;cursor:pointer;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:600}
+.seg.filter{margin-bottom:14px}
