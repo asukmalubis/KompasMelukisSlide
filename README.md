@@ -29,6 +29,8 @@ node --test tests/*.test.js
 - `js/trend-add.js`: form Tambah tren sendiri dan penanda asal tren
 - `js/services.js`: data enam layanan dan logika status
 - `js/service-panel.js`: tab Your Service (penilaian layanan terhadap AI)
+- `js/plans.js`: aturan penyusunan Action Plan dan teks salinan
+- `js/plan-panel.js`: tab Action Plan (susun, simpan, daftar plan tim)
 
 ## Catatan penyimpanan
 

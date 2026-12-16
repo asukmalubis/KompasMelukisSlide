@@ -91,3 +91,20 @@ details.add>summary{cursor:pointer;font-weight:600;color:var(--accent);padding:6
 /* ===== Your Service ===== */
 .tags{display:flex;gap:6px;flex-wrap:wrap}
 .tags span{font-size:12px;background:var(--accent-soft);color:var(--ink);padding:3px 8px;border-radius:4px}
+
+/* ===== Action Plan ===== */
+.btn.ghost{background:transparent;color:var(--accent)}
+.form{margin-bottom:16px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+.plan h2,.sect{font:700 22px/1.2 var(--f-display);margin:0 0 6px;text-wrap:balance}
+.sect{margin:30px 0 12px}
+.pitch{font-size:17px;margin:0 0 16px;max-width:66ch}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.steps li{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.steps .wk{font:700 14px var(--f-display);color:var(--accent)}
+.steps b{display:block;font-weight:600}
+.steps small{display:block;color:var(--muted);margin-top:4px;font-size:13px}
+.risk{margin:14px 0 0;font-size:14px;color:var(--muted)}
+.stack{display:grid;gap:14px}
+.card details>summary{cursor:pointer;font-weight:600;color:var(--accent)}
+@media (max-width:520px){.steps li{grid-template-columns:1fr;gap:4px}}
