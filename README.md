@@ -23,6 +23,8 @@ node --test tests/*.test.js
 - `js/store.js`: penyimpanan (localStorage, jatuh ke memori bila tidak tersedia)
 - `js/dom.js`: pembantu DOM
 - `js/app.js`: tema, status penyimpanan, dan render panel
+- `js/trends.js`: data awal tujuh tren dan logika urut/normalisasi
+- `js/trend-panel.js`: panel Review Trend (kartu tren)
 
 ## Catatan penyimpanan
 

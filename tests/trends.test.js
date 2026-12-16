@@ -1,0 +1,34 @@
+const test = require("node:test");
+const assert = require("node:assert");
+const T = require("../js/trends.js");
+
+test("tujuh tren awal, semuanya Usulan", () => {
+  const m = T.merge({});
+  assert.strictEqual(Object.keys(m).length, 7);
+  assert.ok(Object.values(m).every((t) => t.status === "usulan"));
+});
+
+test("urutan kartu mengikuti brief: dampak tertinggi dulu, seri stabil", () => {
+  const judul = T.sorted(T.merge({})).map((t) => t.judul);
+  assert.deepStrictEqual(judul, [
+    "Slide jadi dengan satu prompt",
+    "Hasil AI seragam dan tanpa argumen",
+    "Klien bertanya: kenapa tidak pakai AI saja?",
+    "Data harus berubah jadi keputusan",
+    "Literasi AI praktis di tempat kerja",
+    "Pengadaan pelatihan menuntut rekam jejak",
+    "Konten edukasi sebagai pintu masuk klien",
+  ]);
+});
+
+test("tren tersimpan menimpa tren awal dengan id sama", () => {
+  const m = T.merge({ t1: { judul: "Slide jadi dengan satu prompt", arah: "bad", dampak: 5, status: "disetujui" } });
+  assert.strictEqual(m.t1.status, "disetujui");
+  assert.strictEqual(Object.keys(m).length, 7);
+});
+
+test("nilai rusak dinormalkan", () => {
+  const t = T.normalize({ id: 1, judul: "  X ", arah: "aneh", dampak: 99, status: "??" });
+  assert.deepStrictEqual([t.id, t.judul, t.arah, t.dampak, t.status], ["1", "X", "mid", 5, "usulan"]);
+  assert.strictEqual(T.clampDampak("abc"), 3);
+});
