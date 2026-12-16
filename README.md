@@ -27,6 +27,8 @@ node --test tests/*.test.js
 - `js/trend-panel.js`: panel Review Trend (kartu tren)
 - `js/trend-decisions.js`: Setujui/Tolak/Tunda, ringkasan jumlah, filter status
 - `js/trend-add.js`: form Tambah tren sendiri dan penanda asal tren
+- `js/services.js`: data enam layanan dan logika status
+- `js/service-panel.js`: tab Your Service (penilaian layanan terhadap AI)
 
 ## Catatan penyimpanan
 

@@ -87,3 +87,7 @@ details.add>summary{cursor:pointer;font-weight:600;color:var(--accent);padding:6
 .tab[aria-selected="true"] .n{background:var(--accent);color:var(--accent-ink)}
 .row.next{margin-top:22px}
 @media (max-width:460px){.tabs{gap:0}.tab{padding:12px 9px;font-size:14px}.tab .n{display:none}}
+
+/* ===== Your Service ===== */
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tags span{font-size:12px;background:var(--accent-soft);color:var(--ink);padding:3px 8px;border-radius:4px}
