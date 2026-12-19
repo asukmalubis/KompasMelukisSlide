@@ -37,6 +37,8 @@ header .tag{display:inline-block;font:600 12px/1 var(--f-body);letter-spacing:.0
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
 .card.off{opacity:.55}
+.card.fresh{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+.saved-ok{margin:0;padding:8px 12px;border-radius:8px;font-weight:600;font-size:14px;background:color-mix(in srgb,#17744A 14%,var(--card));color:inherit}
 .card h3{font:700 18px/1.25 var(--f-display);margin:0;text-wrap:balance}
 .card p{margin:0;font-size:15px}
 .lbl{font:600 11px/1 var(--f-body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;display:block}

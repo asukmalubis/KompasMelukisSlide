@@ -92,8 +92,15 @@
       var rec = Object.assign({ id: P.newId(), dibuat: new Date().toISOString(), hasil: { lead: 0, proposal: 0, project: 0, klien: 0 } }, pl);
       KMS.savePlan(rec);
       state.draft = null;
+      state.justSaved = rec.id;
       KMS.note("Plan “" + rec.judul + "” tersimpan.", 6000);
       KMS.render();
+      /* Konfirmasi harus terlihat di tempat mata pengguna berada: gulir ke kartu plan baru dan fokuskan. */
+      var card = document.querySelector('[data-plan="' + rec.id + '"]');
+      if (card) {
+        card.scrollIntoView({ behavior: "smooth", block: "center" });
+        card.focus({ preventScroll: true });
+      }
     } });
     p.appendChild(h("div", { class: "plan", id: "plan-draft", tabindex: "-1", "aria-label": "Rencana yang baru disusun" }, [
       h("h2", { text: pl.judul }),
@@ -126,6 +133,8 @@
         h("p", { text: x.pesan }),
         x.tren && x.tren.length ? h("p", { class: "src", text: "Tren dasar: " + x.tren.join("; ") }) : null
       ];
+      var fresh = state.justSaved === x.id;
+      if (fresh) kids.unshift(h("p", { class: "saved-ok", role: "status", text: "✓ Tersimpan ke plan tim. Catat hasilnya di kartu ini setelah rencana dijalankan." }));
       KMS.planHooks.savedCard.forEach(function (fn) { kids.push(fn(x)); });
       kids.push(h("details", null, [
         h("summary", { text: "Lihat langkah" }),
@@ -136,7 +145,7 @@
         ])
       ]));
       kids.push(h("div", { class: "row" }, [copyBtn(x)].concat(KMS.planHooks.actions.map(function (fn) { return fn(x); }))));
-      g.appendChild(h("article", { class: "card", "data-plan": x.id }, kids));
+      g.appendChild(h("article", { class: "card" + (fresh ? " fresh" : ""), "data-plan": x.id, tabindex: "-1", "aria-label": "Plan " + x.judul }, kids));
     });
     p.appendChild(g);
   }
